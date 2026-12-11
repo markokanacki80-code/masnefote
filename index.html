@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140d1b">
+  <meta name="description" content="Privatni točak iznenađenja za Sandru i Marka.">
+  <title>Mašne fote — Točak iznenađenja</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mašne fote, početna">mašne <span>fote</span></a>
+      <span class="private-badge"><span aria-hidden="true">●</span> samo za vas dvoje</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">malo hemije, malo iznenađenja</p>
+      <h1 id="page-title">Točak <em>iznenađenja</em></h1>
+      <p class="subtitle">Zavrti i otkrij šta je sledeće. Opcije ostaju tajna dok točak ne stane.</p>
+    </section>
+
+    <section class="game" aria-label="Točak iznenađenja">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="600" height="600" role="img" aria-label="Točak sa 20 skrivenih polja"></canvas>
+        <div class="wheel-center" aria-hidden="true"><span>✦</span></div>
+      </div>
+      <button id="spin-button" class="spin-button" type="button">Zavrti točak <span aria-hidden="true">↗</span></button>
+      <p id="status" class="status" aria-live="polite">Spremni? Izaberite trenutak i zavrtite.</p>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+      <p class="result-label">Točak je odlučio</p>
+      <p id="result-text" class="result-text"></p>
+      <button id="spin-again" class="again-button" type="button">Još jedan krug</button>
+    </section>
+
+    <footer class="footer">
+      <span>20 polja · sadržaj ostaje skriven</span>
+      <span>Dogovor i prijatnost su uvek na prvom mestu.</span>
+    </footer>
+  </main>
+
+  <div id="age-gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-mark" aria-hidden="true">✦</div>
+      <p class="eyebrow">pre nego što počnete</p>
+      <h2 id="gate-title">Ovo je igra za odrasle</h2>
+      <p>Potvrdite da ste oboje punoletni i da učestvujete dobrovoljno. Svaki zadatak možete preskočiti — pristanak i granice su važniji od igre.</p>
+      <button id="confirm-adults" class="spin-button gate-button" type="button">Oboje smo odrasli i saglasni</button>
+    </div>
+  </div>
+</body>
+</html>
