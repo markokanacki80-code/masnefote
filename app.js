@@ -25,7 +25,6 @@ const canvas = document.querySelector('#wheel');
 const ctx = canvas.getContext('2d');
 const spinButton = document.querySelector('#spin-button');
 const againButton = document.querySelector('#spin-again');
-const gate = document.querySelector('#age-gate');
 const result = document.querySelector('#result');
 const resultText = document.querySelector('#result-text');
 const status = document.querySelector('#status');
@@ -108,8 +107,4 @@ function spin() {
 
 spinButton.addEventListener('click', spin);
 againButton.addEventListener('click', spin);
-document.querySelector('#confirm-adults').addEventListener('click', () => {
-  gate.hidden = true;
-  spinButton.focus();
-});
 drawWheel();
